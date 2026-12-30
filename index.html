@@ -1,0 +1,1137 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>久石讓｜動畫音樂詩人</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+
+:root {
+  --green: #526d5b;
+  --deep: #304c3e;
+  --cream: #faf6e9;
+  --gold: #c69b5c;
+  --blue: #a9c8c9;
+  --brown: #695b49;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--cream);
+  color: #435448;
+  line-height: 1.9;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 導覽列 */
+nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  color: white;
+}
+
+.logo {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 19px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: #f2d69f;
+}
+
+/* 主視覺 */
+.hero {
+  min-height: 690px;
+  height: 95vh;
+  max-height: 900px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(28,57,49,.35), rgba(28,57,49,.65)),
+    radial-gradient(ellipse at 50% 30%, #b4c9a4 0%, #708e78 45%, #304c3e 100%);
+}
+
+.hero::before {
+  content: "♪";
+  position: absolute;
+  font-size: 180px;
+  color: rgba(255,255,255,.09);
+  top: 10%;
+  left: 10%;
+  transform: rotate(-15deg);
+}
+
+.hero::after {
+  content: "♫";
+  position: absolute;
+  font-size: 220px;
+  color: rgba(255,255,255,.08);
+  bottom: 3%;
+  right: 8%;
+  transform: rotate(12deg);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+  animation: fadeIn 1.5s ease;
+}
+
+.eyebrow {
+  letter-spacing: 7px;
+  font-size: 13px;
+  color: #f1dfb8;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(48px, 9vw, 100px);
+  letter-spacing: 12px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.english {
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 3vw, 25px);
+  letter-spacing: 6px;
+  color: #e6d9bd;
+}
+
+.hero-line {
+  width: 75px;
+  height: 2px;
+  background: var(--gold);
+  margin: 30px auto;
+}
+
+.hero h2 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(19px, 3vw, 27px);
+  letter-spacing: 5px;
+  font-weight: 400;
+}
+
+.hero p {
+  margin-top: 24px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #f1eadb;
+}
+
+.scroll {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #eee5d3;
+}
+
+/* 通用區塊 */
+section {
+  padding: 100px 8%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-heading small {
+  display: block;
+  color: #b18b52;
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.section-heading h2 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(27px, 4vw, 38px);
+  color: var(--deep);
+  letter-spacing: 4px;
+}
+
+.section-heading p {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #8c8b7b;
+}
+
+/* 大師介紹 */
+.intro {
+  background:
+    radial-gradient(ellipse at 10% 20%, #edf0dc 0%, transparent 45%),
+    var(--cream);
+}
+
+.intro-card {
+  max-width: 1000px;
+  margin: auto;
+  background: rgba(255,255,255,.72);
+  border: 1px solid #e5dfc9;
+  border-radius: 22px;
+  padding: 48px;
+  box-shadow: 0 15px 40px rgba(76,88,64,.07);
+}
+
+.intro-card h3 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 26px;
+  color: var(--green);
+  margin-bottom: 18px;
+}
+
+.intro-card p {
+  color: #6d7165;
+  font-size: 15px;
+}
+
+.traits {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.trait {
+  background: #f0f1e6;
+  padding: 22px;
+  border-radius: 14px;
+  border-left: 4px solid #9cac88;
+  transition: .3s;
+}
+
+.trait:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(82,109,91,.12);
+}
+
+.trait span {
+  font-size: 23px;
+}
+
+.trait h4 {
+  color: var(--deep);
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.trait p {
+  font-size: 13px;
+}
+
+/* 經典作品與五線譜背景 */
+.music {
+  position: relative;
+  overflow: hidden;
+  background-color: #e9eee4;
+  background-image:
+    repeating-linear-gradient(
+      transparent 0px,
+      transparent 17px,
+      rgba(82,109,91,0.09) 18px,
+      transparent 19px
+    );
+  background-size: 100% 95px;
+}
+
+/* 飄浮音符 */
+.music::before,
+.music::after {
+  position: absolute;
+  color: rgba(82,109,91,0.15);
+  font-size: 65px;
+  pointer-events: none;
+  animation: floatNote 5s ease-in-out infinite;
+  z-index: 0;
+}
+
+.music::before {
+  content: "♫";
+  top: 35px;
+  left: 5%;
+}
+
+.music::after {
+  content: "♪";
+  bottom: 30px;
+  right: 6%;
+  animation-delay: 2s;
+}
+
+.music-grid {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.music-card {
+  background: #fffdf6;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(46,70,53,.09);
+  transition: transform .4s ease, box-shadow .4s ease;
+  cursor: pointer;
+  border: 1px solid #e4e3d4;
+  animation: cardFade .8s ease both;
+}
+
+.music-card:nth-child(2) {
+  animation-delay: .15s;
+}
+
+.music-card:nth-child(3) {
+  animation-delay: .3s;
+}
+
+.music-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow:
+    0 15px 35px rgba(82,109,91,.28),
+    0 0 20px rgba(198,155,92,.25);
+}
+
+.card-art {
+  height: 205px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-art::before {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.17);
+  transition: transform .5s ease;
+}
+
+.music-card:hover .card-art::before {
+  transform: scale(1.25);
+}
+
+.card-art span {
+  position: relative;
+  font-size: 68px;
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,.12));
+  transition: transform .4s ease;
+}
+
+.music-card:hover .card-art span {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.art-one {
+  background: linear-gradient(135deg,#9bb5a5,#527c75);
+}
+
+.art-two {
+  background: linear-gradient(135deg,#d9bc85,#a8795d);
+}
+
+.art-three {
+  background: linear-gradient(135deg,#b4c9a0,#718d65);
+}
+
+.card-body {
+  padding: 25px;
+}
+
+.card-number {
+  font-size: 11px;
+  color: #b28c55;
+  letter-spacing: 3px;
+}
+
+.card-body h3 {
+  font-family: 'Noto Serif TC', serif;
+  color: var(--deep);
+  font-size: 21px;
+  margin: 9px 0 5px;
+}
+
+.card-body h4 {
+  font-size: 14px;
+  color: #a18152;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.card-body p {
+  font-size: 13px;
+  color: #929184;
+}
+
+.expand-btn {
+  margin-top: 18px;
+  border: none;
+  background: #e9eee4;
+  color: var(--green);
+  border-radius: 30px;
+  padding: 10px 22px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.expand-btn:hover {
+  background: var(--green);
+  color: white;
+}
+
+.analysis {
+  display: none;
+  background: #f1f0e5;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #596b57;
+  animation: fadeIn .4s ease;
+}
+
+.analysis p {
+  color: #596b57;
+}
+
+.music-card.active .analysis {
+  display: block;
+}
+
+.music-card.active .expand-btn {
+  background: var(--green);
+  color: white;
+}
+
+/* 引言 */
+.quote {
+  text-align: center;
+  background: var(--deep);
+  color: white;
+  padding: 75px 8%;
+}
+
+.quote .symbol {
+  font-family: Georgia, serif;
+  font-size: 55px;
+  color: #d7bd88;
+  line-height: 1;
+}
+
+.quote p {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(18px, 3vw, 25px);
+  letter-spacing: 3px;
+  line-height: 2;
+  margin: 15px auto;
+  max-width: 750px;
+}
+
+.quote small {
+  color: #c5cbbd;
+  letter-spacing: 3px;
+}
+
+/* 測驗 */
+.quiz {
+  background: #faf6e9;
+}
+
+.quiz-container {
+  max-width: 760px;
+  margin: auto;
+}
+
+.question {
+  background: white;
+  border: 1px solid #e7e1d0;
+  border-radius: 17px;
+  padding: 30px;
+  margin-bottom: 25px;
+  box-shadow: 0 8px 20px rgba(70,80,60,.05);
+}
+
+.question h3 {
+  font-size: 17px;
+  color: var(--deep);
+  margin-bottom: 20px;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid #e6e2d4;
+  background: #faf9f2;
+  color: #60695c;
+  padding: 13px 17px;
+  border-radius: 10px;
+  margin: 10px 0;
+  cursor: pointer;
+  transition: .25s;
+  font-size: 14px;
+}
+
+.option:hover:not(:disabled) {
+  border-color: #8b9f82;
+  background: #edf1e8;
+}
+
+.option.correct {
+  background: #e3f0df;
+  border-color: #75a36c;
+  color: #35643a;
+}
+
+.option.wrong {
+  background: #f8e6e1;
+  border-color: #cb8c7d;
+  color: #9c4c40;
+}
+
+.option:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.feedback {
+  margin-top: 13px;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 25px;
+}
+
+.quiz-result {
+  text-align: center;
+  margin-top: 30px;
+  padding: 25px;
+  background: #e9eee4;
+  border-radius: 15px;
+  display: none;
+}
+
+.quiz-result h3 {
+  color: var(--deep);
+  font-size: 23px;
+}
+
+.quiz-result p {
+  color: #64725d;
+  margin: 8px 0 15px;
+}
+
+.restart {
+  background: var(--green);
+  border: none;
+  color: white;
+  padding: 11px 28px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.restart:hover {
+  background: var(--deep);
+  transform: scale(1.05);
+}
+
+/* 頁尾 */
+footer {
+  background: #293f34;
+  color: #e7e6d7;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+footer h2 {
+  font-family: 'Noto Serif TC', serif;
+  letter-spacing: 4px;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+footer p {
+  font-size: 13px;
+  color: #c4cbbd;
+  margin: 6px;
+}
+
+footer .sources {
+  margin-top: 20px;
+  font-size: 11px;
+  line-height: 2;
+  color: #aeb9a8;
+}
+
+footer .copyright {
+  margin-top: 30px;
+  font-size: 11px;
+  color: #87988a;
+}
+
+/* 動畫設定 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardFade {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatNote {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(8deg);
+  }
+}
+
+/* 平板與手機 */
+@media(max-width: 768px) {
+
+  nav {
+    padding: 18px 5%;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    padding: 8px 2px;
+  }
+
+  .logo {
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+
+  .hero {
+    min-height: 620px;
+    height: 85vh;
+  }
+
+  .hero h1 {
+    letter-spacing: 5px;
+  }
+
+  .hero h2 {
+    letter-spacing: 2px;
+  }
+
+  section {
+    padding: 70px 6%;
+  }
+
+  .intro-card {
+    padding: 28px 22px;
+  }
+
+  .intro-card p {
+    font-size: 16px;
+    line-height: 2;
+  }
+
+  .traits {
+    grid-template-columns: 1fr;
+  }
+
+  .trait h4 {
+    font-size: 18px;
+  }
+
+  .trait p {
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .music-grid {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+  }
+
+  .card-art {
+    height: 190px;
+  }
+
+  .card-body h3 {
+    font-size: 23px;
+  }
+
+  .card-body h4 {
+    font-size: 16px;
+  }
+
+  .card-body p {
+    font-size: 16px;
+    line-height: 2;
+  }
+
+  .expand-btn {
+    width: 100%;
+    min-height: 48px;
+    font-size: 16px;
+    margin-top: 20px;
+  }
+
+  .analysis {
+    font-size: 15px;
+    line-height: 2;
+  }
+
+  .option {
+    min-height: 52px;
+    font-size: 16px;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+
+  .question {
+    padding: 22px;
+  }
+
+  .question h3 {
+    font-size: 18px;
+    line-height: 1.8;
+  }
+
+  .feedback {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .quote {
+    padding: 65px 7%;
+  }
+}
+
+@media(max-width: 380px) {
+  .nav-links {
+    gap: 8px;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+  }
+}
+
+/* 減少動態效果的無障礙設定 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 導覽列 -->
+<nav>
+  <div class="logo">MUSIC · FILM</div>
+  <div class="nav-links">
+    <a href="#intro">大師介紹</a>
+    <a href="#music">經典作品</a>
+    <a href="#quiz">知識測驗</a>
+  </div>
+</nav>
+
+<!-- 主視覺 -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">THE MASTER OF FILM MUSIC</div>
+    <h1>久石讓</h1>
+    <div class="english">JOE HISAISHI</div>
+    <div class="hero-line"></div>
+    <h2>動畫音樂詩人</h2>
+    <p>讓旋律成為故事，讓音符帶我們走進另一個世界。</p>
+  </div>
+  <div class="scroll">SCROLL TO EXPLORE ↓</div>
+</header>
+
+<!-- 大師介紹 -->
+<section class="intro" id="intro">
+  <div class="section-heading">
+    <small>ABOUT THE MASTER</small>
+    <h2>走進音樂大師的世界</h2>
+    <p>用旋律描繪想像，用音符傳遞情感。</p>
+  </div>
+
+  <div class="intro-card">
+    <h3>久石讓 Joe Hisaishi</h3>
+    <p>
+      久石讓，本名藤澤守，以「動畫音樂詩人」的風格特色受到認識。
+      他的音樂融合多種音樂元素，透過鋼琴、管弦樂與細膩的旋律，
+      帶領聽眾進入充滿情感與奇幻色彩的音樂世界。
+    </p>
+
+    <div class="traits">
+      <div class="trait">
+        <span>🎹</span>
+        <h4>極簡主義 Minimalism</h4>
+        <p>擅長運用重複樂句，讓旋律具有鮮明的節奏感。</p>
+      </div>
+
+      <div class="trait">
+        <span>🎻</span>
+        <h4>浪漫派管弦樂</h4>
+        <p>將浪漫派管弦樂融入作品，營造豐富的情感層次。</p>
+      </div>
+
+      <div class="trait">
+        <span>🌸</span>
+        <h4>日本五聲音階</h4>
+        <p>融入日本五聲音階，呈現獨特的音樂特色。</p>
+      </div>
+
+      <div class="trait">
+        <span>✨</span>
+        <h4>鋼琴獨奏</h4>
+        <p>運用鋼琴獨奏，展現細膩且富有情感的音樂表現。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 經典作品 -->
+<section class="music" id="music">
+  <div class="section-heading">
+    <small>CLASSIC SOUNDTRACKS</small>
+    <h2>三首必聽經典電影配樂</h2>
+    <p>點擊卡片，探索每首作品背後的音樂魅力。</p>
+  </div>
+
+  <div class="music-grid">
+
+    <div class="music-card">
+      <div class="card-art art-one">
+        <span>🌊</span>
+      </div>
+      <div class="card-body">
+        <div class="card-number">01 / SOUNDTRACK</div>
+        <h3>One Summer's Day</h3>
+        <h4>電影：《神隱少女》</h4>
+        <p>一段旋律，走進未知的奇幻世界。</p>
+        <button class="expand-btn" onclick="toggleCard(this)">
+          查看賞析 ＋
+        </button>
+        <div class="analysis">
+          <strong>🎼 賞析亮點</strong>
+          <p>
+            以純淨鋼琴單音開場，透過不規則拍號與溫柔弦樂，
+            完美描繪千尋初入奇幻世界時的迷惘與勇氣。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="music-card">
+      <div class="card-art art-two">
+        <span>🎠</span>
+      </div>
+      <div class="card-body">
+        <div class="card-number">02 / SOUNDTRACK</div>
+        <h3>Merry-Go-Round of Life</h3>
+        <h4>電影：《霍爾的移動城堡》</h4>
+        <p>隨著圓舞曲，感受人生的起伏。</p>
+        <button class="expand-btn" onclick="toggleCard(this)">
+          查看賞析 ＋
+        </button>
+        <div class="analysis">
+          <strong>🎼 賞析亮點</strong>
+          <p>
+            採用優雅三拍子圓舞曲節奏，隨著情節從輕盈鋼琴
+            轉為磅礴交響樂，象徵人生起伏與魔法氛圍。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="music-card">
+      <div class="card-art art-three">
+        <span>🌳</span>
+      </div>
+      <div class="card-body">
+        <div class="card-number">03 / SOUNDTRACK</div>
+        <h3>The Path of the Wind</h3>
+        <h4>電影：《龍貓》</h4>
+        <p>讓微風與森林譜寫童年的回憶。</p>
+        <button class="expand-btn" onclick="toggleCard(this)">
+          查看賞析 ＋
+        </button>
+        <div class="analysis">
+          <strong>🎼 賞析亮點</strong>
+          <p>
+            結合清脆打擊樂與悠揚木管旋律，
+            呈現微風吹過森林的神秘生命力與童年回憶。
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 音樂引言 -->
+<div class="quote">
+  <div class="symbol">“</div>
+  <p>
+    有些故事不需要言語，<br>
+    只要一段旋律，就能讓人記住一輩子。
+  </p>
+  <small>THE MAGIC OF MUSIC</small>
+</div>
+
+<!-- 隨堂測驗 -->
+<section class="quiz" id="quiz">
+  <div class="section-heading">
+    <small>INTERACTIVE QUIZ</small>
+    <h2>音樂知識小測驗</h2>
+    <p>看看你對久石讓的音樂了解多少吧！</p>
+  </div>
+
+  <div class="quiz-container">
+
+    <div class="question" data-answer="B">
+      <h3>Q1. 久石讓的音樂風格特色，包含下列哪一項？</h3>
+
+      <button class="option" onclick="answer(this,'A')">
+        A. 只使用電子舞曲與重金屬
+      </button>
+
+      <button class="option" onclick="answer(this,'B')">
+        B. 極簡主義與浪漫派管弦樂結合
+      </button>
+
+      <button class="option" onclick="answer(this,'C')">
+        C. 只使用傳統爵士樂
+      </button>
+
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="C">
+      <h3>Q2. 《Merry-Go-Round of Life》是哪一部電影的配樂？</h3>
+
+      <button class="option" onclick="answer(this,'A')">
+        A. 《神隱少女》
+      </button>
+
+      <button class="option" onclick="answer(this,'B')">
+        B. 《龍貓》
+      </button>
+
+      <button class="option" onclick="answer(this,'C')">
+        C. 《霍爾的移動城堡》
+      </button>
+
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-result" id="result">
+      <h3 id="result-title"></h3>
+      <p id="result-text"></p>
+      <button class="restart" onclick="restartQuiz()">重新挑戰 ↻</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- 頁尾 -->
+<footer>
+  <h2>久石讓 · 音樂的魔法</h2>
+  <p>讓每一段旋律，都成為記憶裡最溫柔的風景。</p>
+  <p>新生醫專《電影配樂欣賞》第＿＿組製作</p>
+
+  <div class="sources">
+    <p>資料參考來源：</p>
+    <p>吉卜力工作室官方音樂出版紀錄</p>
+    <p>維基百科－久石讓</p>
+    <p>YouTube 官方音樂頻道</p>
+  </div>
+
+  <div class="copyright">
+    © 2026 JOE HISAISHI · FILM MUSIC COLLECTION
+  </div>
+</footer>
+
+<script>
+
+// 經典配樂卡片展開功能
+function toggleCard(button) {
+  const card = button.closest('.music-card');
+  const isActive = card.classList.contains('active');
+
+  card.classList.toggle('active');
+
+  button.textContent = isActive ? '查看賞析 ＋' : '收起賞析 −';
+}
+
+// 測驗功能
+let score = 0;
+let completed = 0;
+
+function answer(button, choice) {
+  const question = button.closest('.question');
+
+  if (question.dataset.done === 'true') return;
+
+  question.dataset.done = 'true';
+
+  const correct = question.dataset.answer;
+  const buttons = question.querySelectorAll('.option');
+  const feedback = question.querySelector('.feedback');
+
+  buttons.forEach(btn => {
+    btn.disabled = true;
+
+    const selected = btn.getAttribute('onclick')
+      .match(/'([ABC])'\)$/)[1];
+
+    if (selected === correct) {
+      btn.classList.add('correct');
+    }
+  });
+
+  if (choice === correct) {
+    score++;
+    button.classList.add('correct');
+    feedback.textContent = '✓ 答對了！你真的很了解久石讓的音樂！';
+    feedback.style.color = '#4c8750';
+  } else {
+    button.classList.add('wrong');
+    feedback.textContent = '✗ 再加油！綠色選項才是正確答案喔！';
+    feedback.style.color = '#b15e51';
+  }
+
+  completed++;
+
+  if (completed === 2) {
+    setTimeout(showResult, 500);
+  }
+}
+
+// 顯示測驗結果
+function showResult() {
+  const result = document.getElementById('result');
+  const title = document.getElementById('result-title');
+  const text = document.getElementById('result-text');
+
+  result.style.display = 'block';
+
+  title.textContent = `🎉 你的成績：${score} / 2`;
+
+  if (score === 2) {
+    text.textContent = '太棒了！你已經掌握久石讓的音樂特色與經典作品！';
+  } else if (score === 1) {
+    text.textContent = '表現不錯！再多認識一點，就能成為音樂小達人！';
+  } else {
+    text.textContent = '別灰心！重新欣賞作品介紹，再挑戰一次吧！';
+  }
+
+  result.scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+}
+
+// 重新作答
+function restartQuiz() {
+  score = 0;
+  completed = 0;
+
+  document.querySelectorAll('.question').forEach(question => {
+    question.dataset.done = 'false';
+
+    question.querySelectorAll('.option').forEach(button => {
+      button.disabled = false;
+      button.classList.remove('correct', 'wrong');
+    });
+
+    question.querySelector('.feedback').textContent = '';
+  });
+
+  document.getElementById('result').style.display = 'none';
+}
+
+</script>
+
+</body>
+</html>
